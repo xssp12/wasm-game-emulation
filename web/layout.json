@@ -1,0 +1,61 @@
+{
+ "about": "Where the kernel, the compiler and the helpers find the state of a thread (threadBlock, with the processor's registers in cpuState) and of an address space (process). All numbers are bytes. The offsets of cpuState stand in engine/compiler/src and engine/helpers too.",
+ "version": 2,
+ "cpuState": {
+  "align": 64,
+  "ctx": 0,
+  "offsets": {
+   "adjust": 20,
+   "avxHigh": 192,
+   "fcw": 1200,
+   "flags": 1008,
+   "fsBase": 1000,
+   "ftw": 1202,
+   "gdt": 1208,
+   "gregs": 32,
+   "gsBase": 992,
+   "mm": 1056,
+   "mxcsr": 972,
+   "parity": 16,
+   "rip": 24,
+   "x87": 1056,
+   "xmm": 448
+  },
+  "size": 1472
+ },
+ "cells": {
+  "faultRecord": {"offset": 1488, "size": 32, "align": 8, "clone": false},
+  "roundingMode": {"offset": 1532, "size": 4, "align": 4, "clone": true}
+ },
+ "threadBlock": {
+  "size": 2097152,
+  "zeroOnCreate": [
+   [0, 2097152]
+  ],
+  "copyOnClone": [
+   [0, 1472], [1532, 4]
+  ],
+  "clearOnFork": [
+   [1472, 8], [1480, 4], [1488, 32], [1520, 4], [1524, 4], [1528, 4], [1536, 4], [1544, 8], [1552, 8], [1560, 8], [1568, 8], [1576, 8], [1584, 8], [1592, 8], [1600, 8], [1608, 8], [1616, 8], [1624, 8], [1632, 8], [1640, 8], [1648, 8], [1656, 8], [1664, 8], [1672, 8], [1680, 8], [1688, 8], [1696, 8], [1704, 8], [1712, 8], [1720, 8], [1728, 8], [1736, 8], [1744, 8], [1752, 8], [1760, 8], [1768, 8], [4096, 262144], [266240, 262144], [528384, 131072], [659456, 1048576], [1708032, 65536], [1773568, 32]
+  ],
+  "regions": {
+   "chainControl": {"offset": 1773568, "size": 32, "align": 64, "clone": false}
+  }
+ },
+ "process": {
+  "casLock": 65520,
+  "wxBitmapBytes": 131072,
+  "spaceBlock": {
+   "align": 4096,
+   "size": 13684736,
+   "zeroOnCreate": true
+  },
+  "offsets": {
+   "accessTable": 12632128,
+   "invalidationLog": 5636160
+  },
+  "regions": {
+   "accessTable": {"offset": 12632128, "size": 1048577, "align": 64, "clone": false}
+  }
+ }
+}

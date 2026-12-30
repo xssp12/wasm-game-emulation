@@ -1,0 +1,25 @@
+{
+  "title": "A room in WebAssembly",
+  "about": "An ordinary 32-bit Linux program with SDL2 and OpenGL 2.1. W A S D and the mouse, Space jumps, the left button throws a ball.",
+  "files": {
+    "/lib/ld-linux.so.2": "../../build/games/room/ld-linux.so.2",
+    "/usr/lib32/libc.so.6": "../../build/games/room/libc.so.6",
+    "/usr/lib32/libm.so.6": "../../build/games/room/libm.so.6",
+    "/usr/lib32/libdl.so.2": "../../build/games/room/libdl.so.2",
+    "/usr/lib32/libpthread.so.0": "../../build/games/room/libpthread.so.0",
+    "/usr/lib32/librt.so.1": "../../build/games/room/librt.so.1",
+    "/usr/lib32/libgcc_s.so.1": "../../build/games/room/libgcc_s.so.1",
+    "/lib32/libGL.so.1": "../../build/games/room/libGL.so.1",
+    "/lib32/libSDL2-2.0.so.0": "../../build/games/room/libSDL2-2.0.so.0",
+    "/game/room": "../../build/games/room/room"
+  },
+  "args": [
+    "/game/room"
+  ],
+  "env": {
+    "LD_LIBRARY_PATH": "/lib32",
+    "SDL_VIDEODRIVER": "wge",
+    "SDL_AUDIODRIVER": "wge"
+  },
+  "screen": "opengl"
+}

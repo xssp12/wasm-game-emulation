@@ -1,0 +1,82 @@
+# Calls that are written into the ring as they are: one word for each argument.
+# name type:argument ... [/other names with the same meaning] [{ C code that runs first }]
+# types: e enum or unsigned, i int, b boolean, f float, d double (sent as float)
+AlphaFunc e:func f:ref { S.alpha_func = func; S.alpha_ref = ref; }
+BlendColor f:r f:g f:b f:a /EXT
+BlendEquation e:mode /EXT { S.blend_eq[0] = S.blend_eq[1] = mode; }
+BlendEquationSeparate e:rgb e:alpha /EXT { S.blend_eq[0] = rgb; S.blend_eq[1] = alpha; }
+BlendFunc e:src e:dst { S.blend[0] = S.blend[2] = src; S.blend[1] = S.blend[3] = dst; }
+BlendFuncSeparate e:srgb e:drgb e:sa e:da /EXT { S.blend[0] = srgb; S.blend[1] = drgb; S.blend[2] = sa; S.blend[3] = da; }
+Clear e:mask
+ClearColor f:r f:g f:b f:a { S.clear_color[0] = r; S.clear_color[1] = g; S.clear_color[2] = b; S.clear_color[3] = a; }
+ClearDepth d:depth { S.clear_depth = depth; }
+ClearDepthf f:depth { S.clear_depth = depth; }
+ClearStencil i:s { S.clear_stencil = s; }
+ColorMask b:r b:g b:b b:a { S.color_mask[0] = r; S.color_mask[1] = g; S.color_mask[2] = b; S.color_mask[3] = a; }
+ColorMaski e:index b:r b:g b:b b:a /=ColorMaskIndexedEXT
+CullFace e:mode { S.cull_face = mode; }
+DepthFunc e:func { S.depth_func = func; }
+DepthMask b:flag { S.depth_mask = flag; }
+DepthRange d:near_val d:far_val { S.depth_range[0] = near_val; S.depth_range[1] = far_val; }
+DepthRangef f:n f:f { S.depth_range[0] = n; S.depth_range[1] = f; }
+FrontFace e:mode { S.front_face = mode; }
+Hint e:target e:mode
+LineWidth f:width { S.line_width = width; }
+LogicOp e:opcode
+PointSize f:size { S.point_size = size; }
+PolygonMode e:face e:mode
+PolygonOffset f:factor f:units { S.poly_offset[0] = factor; S.poly_offset[1] = units; }
+SampleCoverage f:value b:invert /ARB
+Scissor i:x i:y i:w i:h { S.scissor[0] = x; S.scissor[1] = y; S.scissor[2] = w; S.scissor[3] = h; }
+ShadeModel e:mode { S.shade_model = mode; }
+StencilFunc e:func i:ref e:mask { S.stencil_func = func; S.stencil_ref = ref; S.stencil_vmask = mask; }
+StencilFuncSeparate e:face e:func i:ref e:mask
+StencilMask e:mask { S.stencil_wmask = mask; }
+StencilMaskSeparate e:face e:mask
+StencilOp e:fail e:zfail e:zpass { S.stencil_op[0] = fail; S.stencil_op[1] = zfail; S.stencil_op[2] = zpass; }
+StencilOpSeparate e:face e:fail e:zfail e:zpass
+Viewport i:x i:y i:w i:h { S.viewport[0] = x; S.viewport[1] = y; S.viewport[2] = w; S.viewport[3] = h; }
+BindRenderbuffer e:target e:rb /EXT { S.renderbuffer = rb; }
+RenderbufferStorage e:target e:fmt i:w i:h /EXT
+RenderbufferStorageMultisample e:target i:samples e:fmt i:w i:h /EXT
+FramebufferRenderbuffer e:target e:att e:rt e:rb /EXT
+FramebufferTexture2D e:target e:att e:tt e:tex i:level /EXT { tex_drawn(tex); }
+FramebufferTexture1D e:target e:att e:tt e:tex i:level /EXT
+FramebufferTexture3D e:target e:att e:tt e:tex i:level i:layer /EXT { tex_drawn(tex); }
+FramebufferTextureLayer e:target e:att e:tex i:level i:layer /EXT { tex_drawn(tex); }
+BlitFramebuffer i:x0 i:y0 i:x1 i:y1 i:dx0 i:dy0 i:dx1 i:dy1 e:mask e:filter /EXT
+ReadBuffer e:mode { S.read_buffer = mode; }
+CopyTexImage2D e:target i:level e:fmt i:x i:y i:w i:h i:border /EXT { level_other(target, level); }
+CopyTexSubImage2D e:target i:level i:xo i:yo i:x i:y i:w i:h /EXT { level_other(target, level); }
+CopyTexImage1D e:target i:level e:fmt i:x i:y i:w i:border /EXT
+CopyTexSubImage1D e:target i:level i:xo i:x i:y i:w /EXT
+CopyTexSubImage3D e:target i:level i:xo i:yo i:zo i:x i:y i:w i:h /EXT
+GenerateMipmap e:target /EXT { level_other(target, -1); }
+TexParameteri e:target e:pname i:v { tex_param(target, pname, v); }
+TexParameterf e:target e:pname f:v { tex_param(target, pname, (int)v); }
+TexEnvi e:target e:pname i:v
+TexEnvf e:target e:pname f:v
+UseProgram e:prog /=UseProgramObjectARB { S.program = prog; }
+AttachShader e:prog e:shader /=AttachObjectARB
+DetachShader e:prog e:shader /=DetachObjectARB
+ValidateProgram e:prog /ARB
+VertexAttribDivisor e:index e:divisor /ARB { if (index < 16) V->a[index].divisor = divisor; }
+MatrixMode e:mode { S.matrix_mode = mode; }
+LoadIdentity
+PushMatrix
+PopMatrix
+Rotatef f:angle f:x f:y f:z
+Scalef f:x f:y f:z
+Translatef f:x f:y f:z
+Ortho d:l d:r d:b d:t d:n d:f
+Frustum d:l d:r d:b d:t d:n d:f
+ColorMaterial e:face e:mode
+ClampColor e:target e:clamp /ARB
+ProvokingVertex e:mode /EXT
+PrimitiveRestartIndex e:index
+SamplerParameteri e:sampler e:pname i:v
+SamplerParameterf e:sampler e:pname f:v
+BindSampler e:unit e:sampler
+ActiveStencilFaceEXT e:face
+BeginConditionalRender e:id e:mode /NV
+EndConditionalRender /NV

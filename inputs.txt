@@ -1,0 +1,4 @@
+# What the scripts fetch: name, sha256 (or a git commit, which is a checksum itself), address
+SDL2-2.32.10.tar.gz 5f5993c530f084535c65a6879e9b26ad441169b3e25d789d83287040a9ca5165 https://github.com/libsdl-org/SDL/releases/download/release-2.32.10/SDL2-2.32.10.tar.gz
+doomgeneric commit:e257a09527062bfb986b6e5e0780839b6cbd5b71 https://github.com/ozkl/doomgeneric.git
+freedoom-0.13.0.zip file:freedoom1.wad:7323bcc168c5a45ff10749b339960e98314740a734c30d4b9f3337001f9e703d https://github.com/freedoom/freedoom/releases/download/v0.13.0/freedoom-0.13.0.zip

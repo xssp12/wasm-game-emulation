@@ -1,0 +1,6 @@
+{
+  "title": "Doom in WebAssembly",
+  "about": "An unchanged x86-64 Linux program, compiled to WebAssembly in this page while it runs. Arrows walk, Ctrl fires, Space opens doors, Esc is the menu.",
+  "files": {"/game/doom": "../../build/games/doom/doom", "/game/freedoom1.wad": "../../build/games/doom/freedoom1.wad"},
+  "args": ["/game/doom", "-iwad", "/game/freedoom1.wad"]
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Play</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #ddd; font: 16px/1.45 system-ui, sans-serif; overflow: hidden; touch-action: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; outline: none; }
+  #front { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 20px; background: #111; text-align: center; }
+  #front h1 { font-size: 28px; font-weight: 600; margin: 0; } #front p { margin: 0; max-width: 42em; color: #aaa; }
+  button { font: inherit; color: #eee; background: #2c2c2c; border: 1px solid #666; border-radius: 8px; padding: 8px 18px; cursor: pointer; } button:hover { background: #3d3d3d; } button.main { font-size: 20px; padding: 12px 34px; background: #1f5c36; border-color: #3a9a60; }
+  #work { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 18px; background: #000c; font-variant-numeric: tabular-nums; }
+  #bar { height: 6px; background: #333; border-radius: 3px; margin-top: 8px; overflow: hidden; } #bar i { display: block; height: 100%; width: 0; background: #3a9a60; transition: width .4s; }
+  #speed { position: fixed; top: 8px; right: 12px; padding: 2px 8px; background: #0009; border-radius: 4px; font-variant-numeric: tabular-nums; pointer-events: none; }
+  #tools { position: fixed; top: 8px; left: 12px; display: flex; gap: 8px; opacity: .85; } #tools button { font-size: 13px; padding: 3px 10px; }
+  #note { position: fixed; top: 44px; left: 12px; padding: 6px 12px; background: #000b; border-radius: 6px; max-width: 34em; font-size: 14px; }
+  #sizes { display: flex; gap: 8px; } #sizes button { font-size: 13px; padding: 4px 12px; } #sizes button.on { border-color: #3a9a60; color: #fff; background: #1f3d2a; }
+  #front { overflow: auto; } @media (max-height: 460px) { #front { gap: 8px; padding: 10px 20px; font-size: 14px; } #front h1 { font-size: 22px; } button.main { padding: 8px 28px; } }
+  .held #tools, .held #note { display: none; } [hidden] { display: none !important; }
+</style>
+<canvas id="screen" width="1280" height="720" tabindex="0"></canvas>
+<div id="tools" hidden><button id="full">Full screen</button><button id="rate">Speed</button></div>
+<div id="speed" hidden></div><div id="note" hidden></div>
+<div id="work" hidden><span id="doing"></span><div id="bar"><i></i></div></div>
+<div id="front"><h1 id="title">Loading</h1><p id="about"></p><div id="starts" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"></div><div id="sizes"></div><p id="saves"></p><button id="forget" hidden>Delete what is stored</button><p id="kept"></p><button id="forgetall" hidden>Forget it</button></div>
+<script type="module" src="play.mjs"></script>
+</html>

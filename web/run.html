@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>An x86 game in WebAssembly</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; color: #ddd; font: 14px/1.4 system-ui, sans-serif; overflow: hidden; touch-action: none; }
+  main { display: flex; flex-direction: column; align-items: center; height: 100%; }
+  canvas { flex: 1 1 auto; min-height: 0; max-width: 100%; aspect-ratio: 4 / 3; object-fit: contain; image-rendering: pixelated; background: #000; }
+  #about { padding: 6px 12px; width: 100%; box-sizing: border-box; color: #999; }
+  #state { padding: 6px 12px; width: 100%; box-sizing: border-box; font-variant-numeric: tabular-nums; }
+  pre { margin: 0; padding: 0 12px 6px; max-height: 6em; overflow: auto; width: 100%; box-sizing: border-box; color: #8a8; }
+  .keys { display: none; width: 100%; justify-content: space-between; padding: 4px 12px 16px; box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+  .touch .keys { display: flex; }
+  .pad { display: grid; grid-template-columns: repeat(3, 52px); grid-auto-rows: 52px; gap: 6px; }
+  .pad button { font: inherit; color: #ddd; background: #333; border: 1px solid #555; border-radius: 8px; padding: 0; }
+  .pad button.down { background: #666; }
+</style>
+<main>
+  <div id="state">Loading</div>
+  <canvas id="screen" width="640" height="400"></canvas>
+  <div id="about"></div>
+  <pre id="log"></pre>
+  <div class="keys">
+    <div class="pad"><i></i><button data-key="ArrowUp">up</button><i></i><button data-key="ArrowLeft">left</button><button data-key="ArrowDown">down</button><button data-key="ArrowRight">right</button></div>
+    <div class="pad"><button data-key="Escape">menu</button><button data-key="Enter">enter</button><button data-key="KeyY">Y</button><button data-key="Space">use</button><button data-key="ControlLeft">fire</button><button data-key="ShiftLeft">run</button></div>
+  </div>
+</main>
+<script type="module" src="page.mjs"></script>
+</html>

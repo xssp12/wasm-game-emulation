@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PC games in WebAssembly</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; background: #111; color: #ddd; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 40em; padding: 24px; } h1 { font-size: 26px; margin: 0 0 8px; } p { color: #aaa; } a { color: #7cc89a; }
+  li { margin: 14px 0; } li b { font-size: 18px; }
+</style>
+<main>
+  <h1>PC games in WebAssembly</h1>
+  <p>Two ordinary Linux programs for x86 processors. Their code is compiled to WebAssembly in this page while they run. Doom's engine is used as it is; the room was written for this project.</p>
+  <ul>
+    <li><a href="run.html?program=programs/doom.json"><b>Doom</b></a> with the free game data of Freedoom. 64-bit, draws its pictures itself. Arrows walk, Ctrl fires, Space opens doors, Esc is the menu.</li>
+    <li><a href="run.html?program=programs/room.json"><b>A room with two linked doorways</b></a>. 32-bit, SDL2 and OpenGL 2.1. W A S D and the mouse, Space jumps, the left button throws a ball.</li>
+  </ul>
+  <p>For a program from a folder of your own see <code>host/serve-game.mjs</code> in the README.</p>
+</main>
+</html>

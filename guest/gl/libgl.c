@@ -1,0 +1,12 @@
+#include "wge.h"
+#include "ops.h"
+#include "ring.c"
+#include "state.h"
+#include "forward.inc"
+#include "buffers.c"
+#include "draw.c"
+#include "textures.c"
+#include "shaders.c"
+#include "get.c"
+#include "glx.c"
+__attribute__((constructor)) static void start(void) { state_init(&first_context); }
